@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: cool-morse-e23a165610-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-ebc6f4-coll-4a79de6809e74ca4bfaca16f14881407/ # e.g. /infallible-naveen-... cool-morse-e23a165610/
+  scaleTargetRef:
+    name: cool-morse-e23a165610-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: cool-morse-e23a165610-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

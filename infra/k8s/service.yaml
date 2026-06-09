@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cool-morse-e23a165610-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: cool-morse-e23a165610
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
